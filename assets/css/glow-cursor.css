@@ -1,0 +1,161 @@
+/* ========================================================================= */
+/* Custom Data Analyst Cyan & Dark-Navy Cursor                               */
+/* Theme: #030B18 dark navy + #38BDF8 cyan accent                            */
+/* ========================================================================= */
+
+/* Hide default cursor only when custom cursor is active on desktop */
+@media (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor .pixel-card,
+  html.has-custom-cursor .folder-float__trigger {
+    cursor: none !important;
+  }
+
+  html.has-custom-cursor input,
+  html.has-custom-cursor textarea,
+  html.has-custom-cursor select {
+    cursor: text !important;
+  }
+}
+
+.glow-cursor-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Soft dark-blue & cyan outer ambient glow */
+.custom-cursor-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  margin-top: -36px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(10, 25, 48, 0.18) 48%,
+    rgba(3, 11, 24, 0) 74%
+  );
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition: opacity 0.25s ease, width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), margin 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Smooth animated trailing ring */
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  margin-top: -16px;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(56, 189, 248, 0.62);
+  background: rgba(3, 11, 24, 0.14);
+  box-shadow:
+    0 0 14px rgba(56, 189, 248, 0.22),
+    inset 0 0 8px rgba(56, 189, 248, 0.08);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.22s ease,
+    width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+/* Bright cyan-blue center dot (zero-lag) */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background-color: #38BDF8;
+  box-shadow:
+    0 0 10px rgba(56, 189, 248, 0.9),
+    0 0 20px rgba(56, 189, 248, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.18s ease,
+    width 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    margin 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+/* Hover expansion over buttons, links, cards & clickable elements */
+.glow-cursor-fixed.is-hover .custom-cursor-ring {
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-color: rgba(56, 189, 248, 0.9);
+  background: rgba(56, 189, 248, 0.08);
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.3),
+    inset 0 0 12px rgba(56, 189, 248, 0.14);
+}
+
+.glow-cursor-fixed.is-hover .custom-cursor-glow {
+  width: 96px;
+  height: 96px;
+  margin-left: -48px;
+  margin-top: -48px;
+}
+
+.glow-cursor-fixed.is-hover .custom-cursor-dot {
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  margin-top: -2.5px;
+  background-color: #7dd3fc;
+}
+
+/* Subtle press compression */
+.glow-cursor-fixed.is-down .custom-cursor-ring {
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+}
+
+.glow-cursor-fixed.is-down .custom-cursor-dot {
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  margin-top: -4.5px;
+}
+
+/* Touch, Mobile & Reduced-Motion fallbacks */
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .glow-cursor-fixed,
+  .custom-cursor-glow,
+  .custom-cursor-ring,
+  .custom-cursor-dot {
+    display: none !important;
+  }
+}

@@ -1,0 +1,190 @@
+/* ========================================================================= */
+/* Futuristic Dark Navy & Cyan Animated Background System                    */
+/* Includes: animated gradient, digital grid, blurred orbs, particles, glow  */
+/* ========================================================================= */
+
+.tech-bg-layer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Smoothly animated deep dark navy (#030B18, #071426, #0A1930) gradient underlay */
+.tech-bg-gradient {
+  position: absolute;
+  inset: -15%;
+  background:
+    radial-gradient(ellipse 75% 55% at 18% 22%, rgba(10, 25, 48, 0.55), transparent 65%),
+    radial-gradient(ellipse 65% 50% at 82% 76%, rgba(7, 20, 38, 0.55), transparent 65%),
+    linear-gradient(135deg, #030B18 0%, #071426 48%, #0A1930 78%, #030B18 100%);
+  background-size: 150% 150%;
+  animation: tech-gradient-shift 26s ease-in-out infinite alternate;
+  opacity: 0.88;
+}
+
+html.light .tech-bg-gradient {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(14, 165, 233, 0.14), transparent 65%),
+    radial-gradient(ellipse 70% 55% at 85% 75%, rgba(59, 130, 246, 0.12), transparent 65%),
+    linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #ecfeff 100%);
+  opacity: 0.85;
+}
+
+@keyframes tech-gradient-shift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    background-position: 0% 50%;
+  }
+  100% {
+    transform: translate3d(-2%, -1.5%, 0) scale(1.04);
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle moving digital grid lines */
+.tech-grid {
+  position: absolute;
+  inset: -64px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0, 0, 0, 0.85) 15%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0, 0, 0, 0.85) 15%, transparent 100%);
+  animation: tech-grid-drift 38s linear infinite;
+  will-change: transform;
+}
+
+html.light .tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px);
+}
+
+@keyframes tech-grid-drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(64px, 64px, 0);
+  }
+}
+
+/* Soft moving blue & cyan light orbs */
+.tech-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(115px);
+  opacity: 0.16;
+  will-change: transform;
+}
+
+.tech-orb--1 {
+  width: clamp(280px, 38vw, 560px);
+  height: clamp(280px, 38vw, 560px);
+  top: -8%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.34) 0%, rgba(6, 182, 212, 0.08) 60%, transparent 75%);
+  animation: tech-orb-float-1 24s ease-in-out infinite alternate;
+}
+
+.tech-orb--2 {
+  width: clamp(300px, 42vw, 620px);
+  height: clamp(300px, 42vw, 620px);
+  bottom: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.34) 0%, rgba(30, 64, 175, 0.10) 60%, transparent 75%);
+  animation: tech-orb-float-2 29s ease-in-out infinite alternate;
+}
+
+.tech-orb--3 {
+  width: clamp(220px, 28vw, 420px);
+  height: clamp(220px, 28vw, 420px);
+  top: 42%;
+  left: 52%;
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(6, 182, 212, 0.05) 60%, transparent 75%);
+  animation: tech-orb-float-3 20s ease-in-out infinite alternate;
+}
+
+html.light .tech-orb {
+  opacity: 0.32;
+}
+
+@keyframes tech-orb-float-1 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(6vw, 5vh, 0) scale(1.12); }
+}
+
+@keyframes tech-orb-float-2 {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-7vw, -6vh, 0) scale(1.1); }
+}
+
+@keyframes tech-orb-float-3 {
+  0% { transform: translate3d(-50%, -50%, 0) scale(0.95); }
+  100% { transform: translate3d(-38%, -58%, 0) scale(1.14); }
+}
+
+/* Floating glowing blue particles canvas */
+.tech-particles-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Subtle mouse-following cyan glow */
+.tech-mouse-glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 520px;
+  height: 520px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.14) 0%,
+    rgba(56, 189, 248, 0.06) 38%,
+    rgba(37, 99, 235, 0.02) 60%,
+    transparent 74%
+  );
+  transform: translate3d(-9999px, -9999px, 0);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+
+html.light .tech-mouse-glow {
+  background: radial-gradient(
+    circle,
+    rgba(14, 165, 233, 0.12) 0%,
+    rgba(59, 130, 246, 0.05) 45%,
+    transparent 72%
+  );
+}
+
+/* Disable mouse glow on touch / coarse pointer devices */
+@media (pointer: coarse) {
+  .tech-mouse-glow {
+    display: none !important;
+  }
+}
+
+/* Accessibility: respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .tech-bg-gradient,
+  .tech-grid,
+  .tech-orb {
+    animation: none !important;
+  }
+  .tech-mouse-glow {
+    display: none !important;
+  }
+}
